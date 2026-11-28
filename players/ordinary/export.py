@@ -27,6 +27,7 @@ def _unchanged(raw: object, native: object, depth: int = 0) -> bool:
     if depth > 32 or type(raw) is not type(native):
         return False
     if isinstance(raw, dict):
+        # Native defaults may add fields. Every field supplied by the player must survive unchanged.
         return all(
             key in native and _unchanged(value, native[key], depth + 1)
             for key, value in raw.items()
