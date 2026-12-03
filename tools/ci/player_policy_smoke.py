@@ -58,7 +58,7 @@ class Stub(BaseHTTPRequestHandler):
     def do_POST(self):
         body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
         assert self.path == "/v1/messages"
-        assert body["model"] == "anthropic/claude-haiku-4.5"
+        assert body["model"] == "anthropic/claude-haiku-5.5"
         assert "anthropic_version" not in body
         assert "Maximize your mean roundScore across the rounds played." in body["system"]
         assert "50 per self-kill" in body["system"]
