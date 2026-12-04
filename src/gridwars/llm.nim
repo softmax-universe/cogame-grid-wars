@@ -164,6 +164,8 @@ rule. Indentation is 2 spaces per level and is significant. `#` starts a
 comment. INTEGERS ONLY — there are no floats, no strings, no tables.
 
 STATEMENTS
+  One statement per line. Indent each block body on the following lines.
+  Use plain assignments (n = n + 1), including for increments.
   var NAME = EXPR            declare and initialise
   NAME = EXPR                assign
   NAME[EXPR] = EXPR          assign into an array
@@ -386,6 +388,8 @@ proc requestFor(client: LlmClient, system, user: string, slot: int):
     result.url = client.bedrockUrl()
   elif client.transport == ltSidecar:
     body["model"] = %client.model
+    if client.model == "anthropic/claude-haiku-5.5":
+      body["thinking"] = %*{"type": "disabled"}
     headers["anthropic-version"] = AnthropicVersion
     result.url = client.sidecarEndpoint & "/v1/messages"
   else:
